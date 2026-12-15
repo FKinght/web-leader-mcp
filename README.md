@@ -71,7 +71,7 @@
 ### 第 1 步：克隆、建虚拟环境、安装依赖并跑冒烟测试
 
 ```powershell
-git clone <本仓库地址> web-leader-mcp
+git clone https://github.com/FKinght/web-leader-mcp web-leader-mcp
 cd web-leader-mcp
 
 # Windows (PowerShell)
