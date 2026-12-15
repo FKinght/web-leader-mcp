@@ -1,0 +1,142 @@
+{
+  "codex": {
+    "description": "OpenAI Codex (CLI default model)",
+    "command": "codex",
+    "windows_command": "codex.cmd",
+    "fallback_paths": [
+      "${APPDATA}/npm/codex.cmd"
+    ],
+    "input_mode": "stdin",
+    "output_mode": "file_arg",
+    "args_readonly": [
+      "exec",
+      "-",
+      "--skip-git-repo-check",
+      "-o",
+      "{out_file}",
+      "-s",
+      "read-only"
+    ],
+    "args_write": [
+      "exec",
+      "-",
+      "--skip-git-repo-check",
+      "-o",
+      "{out_file}",
+      "-s",
+      "workspace-write"
+    ]
+  },
+  "claude": {
+    "description": "Claude Code",
+    "command": "claude",
+    "windows_command": "claude.exe",
+    "fallback_paths": [
+      "${HOME}/.local/bin/claude"
+    ],
+    "input_mode": "prompt_arg",
+    "output_mode": "stdout",
+    "args_readonly": [
+      "-p",
+      "--tools",
+      "Read,Glob,Grep",
+      "{prompt}"
+    ],
+    "args_write": [
+      "-p",
+      "--permission-mode",
+      "acceptEdits",
+      "{prompt}"
+    ]
+  },
+  "agy-gemini": {
+    "description": "Gemini via agy",
+    "command": "agy",
+    "windows_command": "agy.exe",
+    "fallback_paths": [
+      "${LOCALAPPDATA}/agy/bin/agy.exe"
+    ],
+    "input_mode": "task_file_prompt",
+    "output_mode": "stdout",
+    "args_readonly": [
+      "--model",
+      "gemini-2.5-pro",
+      "--mode",
+      "plan",
+      "-p",
+      "{prompt}"
+    ],
+    "args_write": [
+      "--model",
+      "gemini-2.5-pro",
+      "--mode",
+      "auto",
+      "-p",
+      "{prompt}"
+    ]
+  },
+  "dsh-deepseek": {
+    "description": "dsh using local deepseek patch",
+    "command": "dsh",
+    "windows_command": "dsh.cmd",
+    "fallback_paths": [
+      "${APPDATA}/npm/dsh.cmd"
+    ],
+    "input_mode": "task_file_prompt",
+    "output_mode": "stdout",
+    "args_readonly": [
+      "--profile",
+      "headless",
+      "--patch",
+      "${HOME}/.agents/dsh-deepseek.yml",
+      "--permission-mode",
+      "read-only",
+      "--approval-policy",
+      "never",
+      "{prompt}"
+    ],
+    "args_write": [
+      "--profile",
+      "headless",
+      "--patch",
+      "${HOME}/.agents/dsh-deepseek.yml",
+      "--permission-mode",
+      "workspace-write",
+      "--approval-policy",
+      "never",
+      "{prompt}"
+    ]
+  },
+  "dsh-minimax": {
+    "description": "dsh using local minimax patch",
+    "command": "dsh",
+    "windows_command": "dsh.cmd",
+    "fallback_paths": [
+      "${APPDATA}/npm/dsh.cmd"
+    ],
+    "input_mode": "task_file_prompt",
+    "output_mode": "stdout",
+    "args_readonly": [
+      "--profile",
+      "headless",
+      "--patch",
+      "${HOME}/.agents/dsh-minimax.yml",
+      "--permission-mode",
+      "read-only",
+      "--approval-policy",
+      "never",
+      "{prompt}"
+    ],
+    "args_write": [
+      "--profile",
+      "headless",
+      "--patch",
+      "${HOME}/.agents/dsh-minimax.yml",
+      "--permission-mode",
+      "workspace-write",
+      "--approval-policy",
+      "never",
+      "{prompt}"
+    ]
+  }
+}

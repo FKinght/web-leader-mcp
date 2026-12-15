@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Local configuration and secrets
+.env
+.env.local
+secret.txt
+runtime.json
+agents.json
+team.md
+dsh-*.yml
+# User-local launcher scripts (keep start-leader.example.ps1 tracked)
+start-leader.ps1
+start-leader.local.ps1
+
+# Runtime data
+jobs/
+.tmp/
+workspace/
+*.log
